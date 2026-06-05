@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كوز مصر - حماية الأقصر والآثار | KONOUZ EGYPT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #000000;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --white: #ffffff;
+            --off-white: #f0f0f0;
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gray: #1a1a1a;
+            --gray-light: #2a2a2a;
+            --light-glow: rgba(255,255,255,0.15);
+            --strong-glow: rgba(255,255,255,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--white); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--off-white); }
+
+        /* Light Effects */
+        .light-beam {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.8), transparent);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: lightPulse 4s ease-in-out infinite;
+        }
+
+        .light-beam-2 {
+            position: fixed;
+            top: 0;
+            left: 20%;
+            width: 1px;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+            z-index: 9999;
+            pointer-events: none;
+            animation: lightPulse 6s ease-in-out infinite 1s;
+        }
+
+        .light-beam-3 {
+            position: fixed;
+            top: 0;
+            right: 20%;
+            width: 1px;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+            z-index: 9999;
+            pointer-events: none;
+            animation: lightPulse 5s ease-in-out infinite 2s;
+        }
+
+        @keyframes lightPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Glow Text */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.3), 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .glow-border {
+            box-shadow: 0 0 15px rgba(255,255,255,0.1), 0 0 30px rgba(255,255,255,0.05);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 0;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.98);
+            box-shadow: 0 0 20px rgba(255,255,255,0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 8px;
+            border: 2px solid var(--gold);
+            object-fit: contain;
+            background: var(--black);
+            padding: 3px;
+            box-shadow: 0 0 15px rgba(201, 168, 76, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(201, 168, 76, 0.4);
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--white);
+            opacity: 0.7;
+            letter-spacing: 3px;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--white);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--black);
+            overflow: hidden;
+            padding-top: 90px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1400px;
+            width: 100%;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content { text-align: right; }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 30px;
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(255,255,255,0.05);
+        }
+
+        .hero h1 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(201, 168, 76, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--off-white);
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0.9;
+            line-height: 2;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(255,255,255,0.4);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: var(--off-white);
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-frame {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 50px rgba(255,255,255,0.05), inset 0 0 50px rgba(255,255,255,0.02);
+            animation: rotateSlow 20s linear infinite;
+        }
+
+        .hero-image-frame::before {
+            content: '';
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: rotateSlow 15s linear infinite reverse;
+        }
+
+        .hero-image-frame::after {
+            content: '';
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255,255,255,0.15);
+            animation: rotateSlow 25s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-logo-center {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            border: 3px solid var(--gold);
+            object-fit: contain;
+            background: var(--black);
+            padding: 15px;
+            box-shadow: 0 0 40px rgba(201, 168, 76, 0.3), 0 0 80px rgba(201, 168, 76, 0.1);
+            z-index: 2;
+            animation: pulseLogo 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseLogo {
+            0%, 100% { box-shadow: 0 0 40px rgba(201, 168, 76, 0.3), 0 0 80px rgba(201, 168, 76, 0.1); }
+            50% { box-shadow: 0 0 60px rgba(201, 168, 76, 0.5), 0 0 100px rgba(201, 168, 76, 0.2); }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--off-white);
+            box-shadow: 0 0 30px rgba(255,255,255,0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 15px rgba(255,255,255,0.05);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--white);
+            box-shadow: 0 0 25px rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 120px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .section-subtitle {
+            color: var(--off-white);
+            opacity: 0.7;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: var(--white);
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(to bottom, var(--black), var(--darker));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.01) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 40px rgba(255,255,255,0.05);
+            filter: grayscale(30%) contrast(110%);
+            transition: all 0.5s ease;
+        }
+
+        .about-image-main:hover {
+            filter: grayscale(0%) contrast(100%);
+            box-shadow: 0 0 60px rgba(255,255,255,0.1);
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            background: var(--black);
+            border: 2px solid var(--gold);
+            padding: 25px 35px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.2);
+        }
+
+        .about-image-badge .year {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(201, 168, 76, 0.4);
+        }
+
+        .about-image-badge .text {
+            font-size: 0.9rem;
+            color: var(--white);
+            opacity: 0.8;
+        }
+
+        .about-content h3 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 2.2;
+            margin-bottom: 25px;
+            color: var(--off-white);
+            opacity: 0.9;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 0 20px rgba(255,255,255,0.05);
+            transform: translateX(-5px);
+        }
+
+        .about-feature i {
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
+            margin-top: 5px;
+        }
+
+        .about-feature h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        .about-feature p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: 0;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--darker);
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 50px 35px;
+            text-align: center;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card:hover::before { opacity: 1; }
+
+        .service-card:hover {
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 0 40px rgba(255,255,255,0.08);
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2.2rem;
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            transition: all 0.4s ease;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .service-card:hover .service-icon {
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.2);
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            line-height: 1.9;
+            opacity: 0.7;
+            margin-bottom: 25px;
+        }
+
+        .service-list {
+            list-style: none;
+            text-align: right;
+        }
+
+        .service-list li {
+            padding: 8px 0;
+            padding-right: 25px;
+            position: relative;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .service-list li::before {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            color: var(--gold);
+            text-shadow: 0 0 8px rgba(201, 168, 76, 0.4);
+        }
+
+        /* Branches Section */
+        .branches-section {
+            background: var(--black);
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .branch-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .branch-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            box-shadow: 0 0 15px rgba(201, 168, 76, 0.4);
+        }
+
+        .branch-card:hover::after { transform: scaleX(1); }
+
+        .branch-card:hover {
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transform: translateY(-5px);
+        }
+
+        .branch-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(201, 168, 76, 0.3);
+        }
+
+        .branch-card h3 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .branch-card p {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            line-height: 1.7;
+        }
+
+        /* Posts Section */
+        .posts-section {
+            background: linear-gradient(to bottom, var(--darker), var(--black));
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .post-card {
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.5s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.15);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255,255,255,0.03);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            transition: all 0.5s ease;
+        }
+
+        .post-card:hover .post-image {
+            filter: brightness(1.1);
+        }
+
+        .post-content { padding: 30px; }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .post-meta i { margin-left: 5px; color: var(--gold); }
+
+        .post-title {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            color: var(--white);
+        }
+
+        .post-excerpt {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            opacity: 0.75;
+            margin-bottom: 20px;
+        }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-author img {
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            object-fit: cover;
+        }
+
+        .post-author span { font-size: 0.85rem; color: var(--gold); }
+
+        .post-stats { display: flex; gap: 15px; font-size: 0.85rem; opacity: 0.5; }
+        .post-stats i { margin-left: 4px; }
+
+        /* Videos Section */
+        .videos-section {
+            background: var(--black);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .video-card {
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.5s ease;
+        }
+
+        .video-card:hover {
+            border-color: rgba(255,255,255,0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            transform: scale(1.02);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            background: var(--darker);
+            overflow: hidden;
+        }
+
+        .video-thumbnail {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .video-card:hover .video-thumbnail {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .video-card:hover .play-overlay {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .play-btn {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: 3px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .play-btn:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: var(--white);
+            transform: scale(1.15);
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .play-btn i {
+            color: var(--white);
+            font-size: 1.8rem;
+            margin-right: -5px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .video-info { padding: 25px; }
+        .video-title {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+        .video-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+        .video-meta i { margin-left: 5px; color: var(--gold); }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--darker);
+            padding: 80px 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: all 0.6s ease;
+            filter: grayscale(50%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            padding: 30px 20px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--black);
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px rgba(255,255,255,0.03);
+            transform: translateX(-5px);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
+            margin-top: 5px;
+        }
+
+        .contact-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        .contact-item p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 50px;
+        }
+
+        .contact-form h3 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--off-white);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--white);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--white);
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 80px 40px 40px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: 50%;
+            transform: translateX(-50%);
+            width: 200px; height: 2px;
+            background: var(--white);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 25px;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            line-height: 2;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 45px; height: 45px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 14px; }
+        .footer-links a {
+            color: var(--white);
+            opacity: 0.7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        .footer-links a:hover {
+            color: var(--gold);
+            opacity: 1;
+            padding-right: 8px;
+        }
+        .footer-links a::before {
+            content: '›';
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 30px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom span {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--gray);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255,255,255,0.05);
+        }
+        .modal-close {
+            position: absolute;
+            top: 25px; left: 25px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--gold);
+        }
+        .modal h2 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--gray);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white);
+            padding: 18px 50px;
+            border-radius: 12px;
+            font-weight: 700;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 30px rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--white);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+            z-index: 999;
+            border: none;
+            font-weight: 700;
+        }
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 0 40px rgba(255,255,255,0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeInUp 0.8s ease forwards; }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-content { text-align: center; }
+            .hero-stats { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .branches-grid { grid-template-columns: repeat(2, 1fr); }
+            .posts-grid { grid-template-columns: repeat(2, 1fr); }
+            .videos-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 200px); }
+            .gallery-item.large { grid-column: span 2; grid-row: span 1; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; right: 0;
+                width: 100%;
+                background: var(--black);
+                flex-direction: column;
+                padding: 30px;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                gap: 20px;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-image-frame { width: 300px; height: 300px; }
+            .hero-logo-center { width: 140px; height: 140px; }
+            .section-title { font-size: 2.2rem; }
+            .services-grid,
+            .branches-grid,
+            .posts-grid,
+            .videos-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(6, 200px); }
+            .gallery-item.large,
+            .gallery-item.wide { grid-column: span 1; grid-row: span 1; }
+            .about-features { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-social { justify-content: center; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Light Beams Effect -->
+    <div class="light-beam"></div>
+    <div class="light-beam-2"></div>
+    <div class="light-beam-3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="https://i.ibb.co/1000394485.png" alt="KONOUZ Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/55x55/000000/C9A84C?text=K'">
+                <div class="logo-text">
+                    <span class="logo-main">KONOUZ</span>
+                    <span class="logo-sub">كوز مصر للنماذج الأثرية</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#branches">فروعنا</a></li>
+                <li><a href="#posts">المنشورات</a></li>
+                <li><a href="#videos">الفيديوهات</a></li>
+                <li><a href="#gallery">معرض الصور</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    <section class="hero" id="home">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">✦ حماية الأقصر والآثار منذ 1995 ✦</div>
+                <h1>
+                    <span class="highlight">KONOUZ</span><br>
+                    كوز مصر
+                </h1>
+                <p class="hero-subtitle">
+                    شركة متخصصة في حماية وحفظ كورنيش الأقصر والمناطق الأثرية. نؤمن بأن الأمن ليس مجرد حراسة، بل هو حماية للتاريخ والحضارة.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">
+                        <i class="fas fa-shield-alt"></i> خدماتنا
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> تواصل معنا
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">29</div>
+                        <div class="hero-stat-label">سنة خبرة</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">+500</div>
+                        <div class="hero-stat-label">عامل أمن</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">+50</div>
+                        <div class="hero-stat-label">موقع محمي</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-frame">
+                    <img src="https://i.ibb.co/1000394485.png" alt="KONOUZ Logo" class="hero-logo-center" onerror="this.src='https://via.placeholder.com/200x200/000000/C9A84C?text=KONOUZ'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="section-header">
+            <div class="section-label">من نحن</div>
+            <h2 class="section-title">حماية الأقصر.. حماية للتاريخ</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">شركة كوز مصر للنماذج الأثرية - حماية متكاملة للآثار والمناطق الحيوية</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?w=600&h=500&fit=crop" alt="كورنيش الأقصر" class="about-image-main">
+                <div class="about-image-badge">
+                    <div class="year">1995</div>
+                    <div class="text">سنة التأسيس</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h3>شركة رائدة في الأمن والحماية</h3>
+                <p>
+                    تأسست شركة كوز مصر عام 1995 كشركة متخصصة في حماية وحفظ المناطق الأثرية والتاريخية. بدأنا رحلتنا بحماية كورنيش الأقصر العريق، ومنذ ذلك الحين توسعنا لنصبح واحدة من أبرز شركات الأمن في مصر.
+                </p>
+                <p>
+                    نحن لا نقدم خدمات أمنية فحسب، بل نحن حماة للتاريخ. كل موقع نحميه هو جزء من إرث مصر العظيم، وكل جندي في فريقنا يدرك أهمية دوره في الحفاظ على هذا الإرث.
+                </p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>أمن متكامل</h4>
+                            <p>حماية على مدار 24 ساعة</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-camera"></i>
+                        <div>
+                            <h4>مراقبة ذكية</h4>
+                            <p>كاميرات حديثة وأنظمة إنذار</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>فريق مدرب</h4>
+                            <p>كوادر أمنية محترفة</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-broom"></i>
+                        <div>
+                            <h4>نظافة وحفظ</h4>
+                            <p>حماية البيئة والمناطق</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services-section" id="services">
+        <div class="section-header">
+            <div class="section-label">خدماتنا</div>
+            <h2 class="section-title">حماية شاملة.. أمن تام</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">نقدم مجموعة متكاملة من خدمات الأمن والحماية للمناطق الأثرية والحيوية</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>حماية الكورنيش</h3>
+                <p>حماية شاملة لكورنيش الأقصر على مدار 24 ساعة بأحدث الوسائل التقنية والبشرية</p>
+                <ul class="service-list">
+                    <li>دوريات أمنية مستمرة</li>
+                    <li>نقاط تفتيش ثابتة</li>
+                    <li>تنسيق مع الشرطة</li>
+                    <li>تأمين المناسبات</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h3>حماية الآثار</h3>
+                <p>حماية متخصصة للمواقع الأثرية والمتاحف والمناطق التاريخية من أي تهديدات</p>
+                <ul class="service-list">
+                    <li>حراسة المتاحف</li>
+                    <li>حماية المواقع الأثرية</li>
+                    <li>مراقبة المقابر الفرعونية</li>
+                    <li>تأمين الاكتشافات</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <h3>النظافة والحفظ</h3>
+                <p>خدمات نظافة متكاملة للحفاظ على جمال ورونق المناطق التاريخية والسياحية</p>
+                <ul class="service-list">
+                    <li>تنظيف الكورنيش يومياً</li>
+                    <li>إزالة المخلفات</li>
+                    <li>صيانة المساحات الخضراء</li>
+                    <li>تجميل الواجهات</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>المراقبة الإلكترونية</h3>
+                <p>أنظمة مراقبة حديثة بكاميرات ذات دقة عالية وتسجيل على مدار الساعة</p>
+                <ul class="service-list">
+                    <li>كاميرات مراقبة HD</li>
+                    <li>أنظمة إنذار متطورة</li>
+                    <li>تحكم عن بُعد</li>
+                    <li>تقارير يومية</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>الحراسات الشخصية</h3>
+                <p>حماية شخصية للشخصيات الهامة والوفود السياحية والبعثات الأثرية</p>
+                <ul class="service-list">
+                    <li>حراسة شخصية VIP</li>
+                    <li>تأمين الوفود</li>
+                    <li>حماية البعثات</li>
+                    <li>مرافقة السياح</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3>تأمين المواقف</h3>
+                <p>تنظيم وتأمين مواقف السيارات في المناطق السياحية والأثرية</p>
+                <ul class="service-list">
+                    <li>تنظيم حركة السيارات</li>
+                    <li>حماية المركبات</li>
+                    <li>إرشاد السائقين</li>
+                    <li>منع الازدحام</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section class="section branches-section" id="branches">
+        <div class="section-header">
+            <div class="section-label">فروعنا</div>
+            <h2 class="section-title">انتشارنا يغطي مصر</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">فروعنا منتشرة في أهم المناطق الأثرية والسياحية</p>
+        </div>
+
+        <div class="branches-grid">
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>الأقصر - الرئيسي</h3>
+                <p>كورنيش الأقصر، حماية النيل والمناطق الأثرية المحيطة</p>
+            </div>
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>القاهرة</h3>
+                <p>حماية المتاحف والمواقع الأثرية في العاصمة</p>
+            </div>
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>أسوان</h3>
+                <p>حماية جزيرة فيلة ومعابد النوبة</p>
+            </div>
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>الأقصر - الغربية</h3>
+                <p>حماية وادي الملوك والقرنة والمناطق الغربية</p>
+            </div>
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>الإسكندرية</h3>
+                <p>حماية المواقع الأثرية والكورنيش البحري</p>
+            </div>
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>سوهاج</h3>
+                <p>حماية المواقع الأثرية في أبيدوس والمناطق المحيطة</p>
+            </div>
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>المنيا</h3>
+                <p>حماية المواقع الأثرية في بني حسن وتل العمارنة</p>
+            </div>
+            <div class="branch-card">
+                <div class="branch-icon"><i class="fas fa-building"></i></div>
+                <h3>البحر الأحمر</h3>
+                <p>حماية المناطق السياحية والأثرية الساحلية</p>
+            </div>
+        </div>
+    </section>
+        <!-- Posts Section -->
+    <section class="section posts-section" id="posts">
+        <div class="section-header">
+            <div class="section-label">الأخبار</div>
+            <h2 class="section-title">آخر المنشورات</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">أخبار وإنجازات فريق كوز مصر في حماية الأقصر والآثار</p>
+        </div>
+
+        <div class="posts-grid">
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?w=600&h=400&fit=crop" alt="كورنيش الأقصر" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> 5 يونيو 2026</span>
+                        <span><i class="fas fa-clock"></i> 3 دقائق</span>
+                    </div>
+                    <h3 class="post-title">تكريم فريق كوز مصر لحماية كورنيش الأقصر</h3>
+                    <p class="post-excerpt">تم تكريم فريقنا من قبل محافظ الأقصر تقديراً للجهود المتميزة في حماية وتأمين كورنيش النيل على مدار العام...</p>
+                    <div class="post-footer">
+                        <div class="post-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="كاتب">
+                            <span>أحمد السيد</span>
+                        </div>
+                        <div class="post-stats">
+                            <span><i class="fas fa-heart"></i> 245</span>
+                            <span><i class="fas fa-comment"></i> 42</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=600&h=400&fit=crop" alt="حماية آثار" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> 1 يونيو 2026</span>
+                        <span><i class="fas fa-clock"></i> 5 دقائق</span>
+                    </div>
+                    <h3 class="post-title">خطة أمنية جديدة لحماية وادي الملوك</h3>
+                    <p class="post-excerpt">أطلقت شركة كوز مصر خطة أمنية متكاملة لحماية وادي الملوك تشمل كاميرات حرارية ودوريات ليلية...</p>
+                    <div class="post-footer">
+                        <div class="post-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="كاتب">
+                            <span>سارة أحمد</span>
+                        </div>
+                        <div class="post-stats">
+                            <span><i class="fas fa-heart"></i> 189</span>
+                            <span><i class="fas fa-comment"></i> 31</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1552423316-682f4eb68d5b?w=600&h=400&fit=crop" alt="نظافة" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> 28 مايو 2026</span>
+                        <span><i class="fas fa-clock"></i> 4 دقائق</span>
+                    </div>
+                    <h3 class="post-title">حملة نظافة موسعة لكورنيش الأقصر</h3>
+                    <p class="post-excerpt">نفذ فريق كوز مصر حملة نظافة موسعة شملت كامل كورنيش الأقصر بالتعاون مع المحافظة والمجتمع المدني...</p>
+                    <div class="post-footer">
+                        <div class="post-author">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="كاتب">
+                            <span>محمد خالد</span>
+                        </div>
+                        <div class="post-stats">
+                            <span><i class="fas fa-heart"></i> 312</span>
+                            <span><i class="fas fa-comment"></i> 67</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=600&h=400&fit=crop" alt="تدريب" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> 20 مايو 2026</span>
+                        <span><i class="fas fa-clock"></i> 6 دقائق</span>
+                    </div>
+                    <h3 class="post-title">تخريج دفعة جديدة من حراس الآثار</h3>
+                    <p class="post-excerpt">احتفلت شركة كوز مصر بتخريج دفعة جديدة من حراس الآثار بعد برنامج تدريبي مكثف استمر 3 أشهر...</p>
+                    <div class="post-footer">
+                        <div class="post-author">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="كاتب">
+                            <span>عمر حسن</span>
+                        </div>
+                        <div class="post-stats">
+                            <span><i class="fas fa-heart"></i> 178</span>
+                            <span><i class="fas fa-comment"></i> 29</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=600&h=400&fit=crop" alt="تأمين" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> 15 مايو 2026</span>
+                        <span><i class="fas fa-clock"></i> 4 دقائق</span>
+                    </div>
+                    <h3 class="post-title">تأمين مهرجان الأقصر الدولي للسينما</h3>
+                    <p class="post-excerpt">نجح فريق كوز مصر في تأمين مهرجان الأقصر الدولي للسينما بكفاءة عالية، حيث تم حماية جميع الفعاليات...</p>
+                    <div class="post-footer">
+                        <div class="post-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="كاتب">
+                            <span>ليلى سامي</span>
+                        </div>
+                        <div class="post-stats">
+                            <span><i class="fas fa-heart"></i> 456</span>
+                            <span><i class="fas fa-comment"></i> 89</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=600&h=400&fit=crop" alt="اكتشاف" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> 10 مايو 2026</span>
+                        <span><i class="fas fa-clock"></i> 5 دقائق</span>
+                    </div>
+                    <h3 class="post-title">اكتشاف أثري جديد تحت حماية كوز مصر</h3>
+                    <p class="post-excerpt">ساعد فريق الحماية التابع لشركة كوز مصر في تأمين موقع اكتشاف أثري جديد بالقرب من معبد الكرنك...</p>
+                    <div class="post-footer">
+                        <div class="post-author">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face" alt="كاتب">
+                            <span>محمد فؤاد</span>
+                        </div>
+                        <div class="post-stats">
+                            <span><i class="fas fa-heart"></i> 523</span>
+                            <span><i class="fas fa-comment"></i> 98</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="section videos-section" id="videos">
+        <div class="section-header">
+            <div class="section-label">الفيديوهات</div>
+            <h2 class="section-title">لحظات من العمل</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">شاهد فريق كوز مصر في أداء مهامه اليومية لحماية الأقصر</p>
+        </div>
+
+        <div class="videos-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?w=600&h=340&fit=crop" alt="فيديو" class="video-thumbnail">
+                    <div class="play-overlay">
+                        <div class="play-btn" onclick="playVideo(this, 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">يوم في حياة حارس كورنيش الأقصر</h3>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 15,230</span>
+                        <span><i class="fas fa-clock"></i> 12:45</span>
+                        <span><i class="fas fa-calendar"></i> 1 يونيو 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=600&h=340&fit=crop" alt="فيديو" class="video-thumbnail">
+                    <div class="play-overlay">
+                        <div class="play-btn" onclick="playVideo(this, 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">حماية وادي الملوك: خلف الكواليس</h3>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 22,100</span>
+                        <span><i class="fas fa-clock"></i> 18:30</span>
+                        <span><i class="fas fa-calendar"></i> 25 مايو 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552423316-682f4eb68d5b?w=600&h=340&fit=crop" alt="فيديو" class="video-thumbnail">
+                    <div class="play-overlay">
+                        <div class="play-btn" onclick="playVideo(this, 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">حملة نظافة كورنيش الأقصر - الحلقة 1</h3>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 8,450</span>
+                        <span><i class="fas fa-clock"></i> 8:20</span>
+                        <span><i class="fas fa-calendar"></i> 18 مايو 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=600&h=340&fit=crop" alt="فيديو" class="video-thumbnail">
+                    <div class="play-overlay">
+                        <div class="play-btn" onclick="playVideo(this, 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">تدريب حراس الآثار - البرنامج المتقدم</h3>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 31,200</span>
+                        <span><i class="fas fa-clock"></i> 25:00</span>
+                        <span><i class="fas fa-calendar"></i> 10 مايو 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=600&h=340&fit=crop" alt="فيديو" class="video-thumbnail">
+                    <div class="play-overlay">
+                        <div class="play-btn" onclick="playVideo(this, 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">تأمين مهرجان الأقصر الدولي 2026</h3>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 45,600</span>
+                        <span><i class="fas fa-clock"></i> 15:30</span>
+                        <span><i class="fas fa-calendar"></i> 5 مايو 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=600&h=340&fit=crop" alt="فيديو" class="video-thumbnail">
+                    <div class="play-overlay">
+                        <div class="play-btn" onclick="playVideo(this, 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">رحلة استكشافية: حماية المواقع الأثرية</h3>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 12,800</span>
+                        <span><i class="fas fa-clock"></i> 20:15</span>
+                        <span><i class="fas fa-calendar"></i> 1 مايو 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header" style="margin-bottom: 50px;">
+            <div class="section-label">معرض الصور</div>
+            <h2 class="section-title">لحظات من الميدان</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?w=800&h=600&fit=crop" alt="كورنيش الأقصر">
+                <div class="gallery-overlay">
+                    <h4>كورنيش الأقصر</h4>
+                    <p>حماية على مدار الساعة</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=400&h=300&fit=crop" alt="حراسة">
+                <div class="gallery-overlay">
+                    <h4>الحراسة الليلية</h4>
+                    <p>وادي الملوك</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552423316-682f4eb68d5b?w=400&h=300&fit=crop" alt="نظافة">
+                <div class="gallery-overlay">
+                    <h4>النظافة</h4>
+                    <p>حملات يومية</p>
+                </div>
+            </div>
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&h=300&fit=crop" alt="تدريب">
+                <div class="gallery-overlay">
+                    <h4>تدريب الحراس</h4>
+                    <p>برامج تأهيلية متخصصة</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=400&h=300&fit=crop" alt="مراقبة">
+                <div class="gallery-overlay">
+                    <h4>المراقبة</h4>
+                    <p>أنظمة إلكترونية</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=400&h=300&fit=crop" alt="آثار">
+                <div class="gallery-overlay">
+                    <h4>حماية الآثار</h4>
+                    <p>المعابد والمقابر</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-header">
+            <div class="section-label">تواصل معنا</div>
+            <h2 class="section-title">نحن هنا لخدمتك</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">تواصل معنا لأي استفسارات أو طلبات خدمات أمنية</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>معلومات التواصل</h3>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>العنوان الرئيسي</h4>
+                        <p>كورنيش النيل، الأقصر، جمهورية مصر العربية</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h4>الهاتف</h4>
+                        <p>+20 95 123 4567<br>+20 1XX XXX XXXX (الطوارئ)</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>البريد الإلكتروني</h4>
+                        <p>info@konouz-security.com<br>emergency@konouz-security.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>ساعات العمل</h4>
+                        <p>24 ساعة / 7 أيام في الأسبوع<br>الخدمة متاحة طوال العام</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>أرسل لنا رسالة</h3>
+                <form id="contactForm" onsubmit="submitContact(event)">
+                    <div class="form-group">
+                        <label for="contactName">الاسم الكامل *</label>
+                        <input type="text" id="contactName" required placeholder="أدخل اسمك الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">البريد الإلكتروني *</label>
+                        <input type="email" id="contactEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">رقم الهاتف</label>
+                        <input type="tel" id="contactPhone" placeholder="+20 1XX XXX XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactService">الخدمة المطلوبة</label>
+                        <select id="contactService">
+                            <option value="">اختر الخدمة</option>
+                            <option value="kornish">حماية الكورنيش</option>
+                            <option value="athar">حماية الآثار</option>
+                            <option value="nathafa">النظافة والحفظ</option>
+                            <option value="marakaba">المراقبة الإلكترونية</option>
+                            <option value="haras">الحراسات الشخصية</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">الرسالة *</label>
+                        <textarea id="contactMessage" required placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="https://i.ibb.co/1000394485.png" alt="KONOUZ" class="logo-img" onerror="this.src='https://via.placeholder.com/55x55/000000/C9A84C?text=K'">
+                    <div class="logo-text">
+                        <span class="logo-main">KONOUZ</span>
+                        <span class="logo-sub">كوز مصر للنماذج الأثرية</span>
+                    </div>
+                </a>
+                <p>شركة متخصصة في حماية وحفظ كورنيش الأقصر والمناطق الأثرية منذ عام 1995. نؤمن بأن الأمن ليس مجرد حراسة، بل هو حماية للتاريخ والحضارة.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#branches">فروعنا</a></li>
+                    <li><a href="#posts">المنشورات</a></li>
+                    <li><a href="#videos">الفيديوهات</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>خدماتنا</h4>
+                <ul>
+                    <li><a href="#">حماية الكورنيش</a></li>
+                    <li><a href="#">حماية الآثار</a></li>
+                    <li><a href="#">النظافة والحفظ</a></li>
+                    <li><a href="#">المراقبة الإلكترونية</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>الفروع</h4>
+                <ul>
+                    <li><a href="#">الأقصر - الرئيسي</a></li>
+                    <li><a href="#">القاهرة</a></li>
+                    <li><a href="#">أسوان</a></li>
+                    <li><a href="#">الإسكندرية</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة © 2026 <span>KONOUZ EGYPT</span> | كوز مصر للنماذج الأثرية | حماية الأقصر والآثار</p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="scrollToTop()" title="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+
+        // Submit contact form
+        function submitContact(e) {
+            e.preventDefault();
+            showNotification('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
+            document.getElementById('contactForm').reset();
+        }
+
+        // Play video
+        function playVideo(btn, videoUrl) {
+            const wrapper = btn.closest('.video-wrapper');
+            const iframe = document.createElement('iframe');
+            iframe.src = videoUrl + '?autoplay=1';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            wrapper.innerHTML = '';
+            wrapper.appendChild(iframe);
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.service-card, .branch-card, .post-card, .video-card, .about-feature').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for hero stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.hero-stat-number').forEach(stat => {
+                        const text = stat.textContent;
+                        const num = parseInt(text.replace(/\\D/g, ''));
+                        if (!isNaN(num)) {
+                            stat.textContent = '0';
+                            setTimeout(() => animateCounter(stat, num), 500);
+                        }
+                    });
+                    heroObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        heroObserver.observe(document.querySelector('.hero'));
+    </script>
+</body>
+</html>
